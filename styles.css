@@ -1,0 +1,513 @@
+.dark-mode .tooltip::after {
+    background: #0b1220;
+    color: #e5e7eb;
+}
+/* Smooth theme transitions */
+html, body {
+    transition: background-color .25s ease, color .25s ease;
+}
+
+.confetti {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 2000;
+}
+
+/* Ripple effect */
+.ripple-parent {
+    position: relative;
+    overflow: hidden;
+}
+.ripple-circle {
+    position: absolute;
+    border-radius: 9999px;
+    transform: scale(0);
+    animation: ripple 600ms linear;
+    background: rgba(99, 102, 241, 0.35);
+}
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Gentle press interactions */
+.pressable {
+    transition: transform 0.12s ease, box-shadow 0.2s ease;
+}
+.pressable:active {
+    transform: translateY(1px) scale(0.99);
+}
+.hover-glow:hover {
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.18);
+}
+
+/* Risk bar pulse animation */
+.pulse-once {
+    animation: riskPulse 800ms ease-out 1;
+}
+@keyframes riskPulse {
+    0% { box-shadow: 0 0 0 0 rgba(99,102,241,0.5); }
+    70% { box-shadow: 0 0 0 10px rgba(99,102,241,0); }
+    100% { box-shadow: 0 0 0 0 rgba(99,102,241,0); }
+}
+
+/* Timeline reveal */
+.timeline-item {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .5s ease, transform .5s ease;
+}
+.timeline-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.timeline-thumb {
+    width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid #e5e7eb;
+}
+
+/* Parallax helpers */
+.parallax {
+    will-change: transform;
+    transition: transform 0.2s ease-out;
+}
+/* Custom Styles for Satyarathi */
+
+/* Glassmorphism card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Tab Styles */
+.tab-button {
+    transition: all 0.3s ease;
+    color: #6b7280;
+}
+
+.tab-button.active {
+    background-color: #4f46e5;
+    color: white;
+    box-shadow: 0 2px 4px rgba(79, 70, 229, 0.3);
+}
+
+.tab-button:hover:not(.active) {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+/* Input Panel Animations */
+.input-panel {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Risk Score Colors */
+.risk-low {
+    background-color: #10b981;
+}
+
+.risk-medium {
+    background-color: #f59e0b;
+}
+
+.risk-high {
+    background-color: #ef4444;
+}
+
+/* Confidence bar accents */
+.conf-evidence { background: linear-gradient(90deg, #6366f1, #22d3ee); }
+.conf-retrieval { background: linear-gradient(90deg, #8b5cf6, #f472b6); }
+.conf-model { background: linear-gradient(90deg, #ec4899, #f59e0b); }
+
+/* Lesson Card Hover Effects */
+.lesson-card {
+    transition: all 0.3s ease;
+    border: 1px solid #e5e7eb;
+}
+
+.lesson-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Evidence Item Styles */
+.evidence-item {
+    padding: 12px;
+    border-left: 4px solid #4f46e5;
+    background-color: #f8fafc;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 8px;
+}
+
+.evidence-item.supporting {
+    border-left-color: #10b981;
+    background-color: #f0fdf4;
+}
+
+.evidence-item.refuting {
+    border-left-color: #ef4444;
+    background-color: #fef2f2;
+}
+
+/* Loading Animation */
+.pulse-animation {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: .5;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .tab-button {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+    
+    .lesson-card {
+        margin-bottom: 16px;
+    }
+}
+
+/* Gradient Text */
+.gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Button Hover Effects */
+.btn-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+}
+
+/* Toggle switch helper (for older Tailwind) */
+.peer:checked + div {
+    background-color: #4f46e5;
+}
+.peer + div::after {
+    content: '';
+}
+
+/* Modal Animations */
+.modal-enter {
+    animation: modalEnter 0.3s ease-out;
+}
+
+@keyframes modalEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Progress Bar Animation */
+.progress-bar {
+    transition: width 1s ease-in-out;
+}
+
+/* Floating Action Button */
+.fab {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.fab:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.5);
+}
+
+/* Notification Styles */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    z-index: 1000;
+    animation: slideInRight 0.3s ease-out;
+}
+
+.notification.success {
+    background-color: #10b981;
+}
+
+.notification.error {
+    background-color: #ef4444;
+}
+
+.notification.info {
+    background-color: #3b82f6;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Language Selector Styles */
+.language-selector {
+    position: relative;
+}
+
+.language-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    min-width: 150px;
+}
+
+.language-option {
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.language-option:hover {
+    background-color: #f3f4f6;
+}
+
+.language-option.active {
+    background-color: #4f46e5;
+    color: white;
+}
+
+/* Audio Visualizer */
+.audio-visualizer {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    height: 60px;
+    gap: 2px;
+}
+
+.audio-bar {
+    width: 4px;
+    background: #4f46e5;
+    border-radius: 2px;
+    animation: audioWave 1s ease-in-out infinite;
+}
+
+.audio-bar:nth-child(2) { animation-delay: 0.1s; }
+.audio-bar:nth-child(3) { animation-delay: 0.2s; }
+.audio-bar:nth-child(4) { animation-delay: 0.3s; }
+.audio-bar:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes audioWave {
+    0%, 100% { height: 10px; }
+    50% { height: 40px; }
+}
+
+/* Tooltip Styles */
+.tooltip {
+    position: relative;
+    cursor: help;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1f2937;
+    color: #ffffff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 1000;
+}
+
+.tooltip:hover::after {
+    opacity: 1;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .dark-mode {
+        background-color: #1f2937;
+        color: #f9fafb;
+    }
+    
+    .dark-mode .bg-white {
+        background-color: #374151;
+    }
+    
+    .dark-mode .text-gray-900 {
+        color: #f9fafb;
+    }
+    
+    .dark-mode .border-gray-300 {
+        border-color: #4b5563;
+    }
+
+    .dark-mode .glass-card {
+        background: rgba(31, 41, 55, 0.6);
+        border-color: rgba(148, 163, 184, 0.2);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .dark-mode .evidence-item {
+        background-color: #0b1220;
+    }
+
+    .dark-mode .lesson-card {
+        background: rgba(17, 24, 39, 0.7);
+        border-color: rgba(148,163,184,0.18);
+        box-shadow: 0 16px 36px rgba(0,0,0,.35);
+    }
+}
+
+/* Accordion */
+.accordion-item {
+    transition: box-shadow 0.2s ease;
+}
+.accordion-item.open {
+    box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+}
+
+/* Animated counters */
+.counter {
+    will-change: contents;
+}
+
+/* ===== New Pro UI Enhancements ===== */
+/* Animated hero gradient and floating blobs */
+.hero-animated {
+    position: relative;
+    overflow: hidden;
+}
+.float-slow {
+    animation: floatSlow 12s ease-in-out infinite;
+}
+@keyframes floatSlow {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-12px) scale(1.02); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+/* Gradient outline button */
+.btn-gradient-outline {
+    position: relative;
+    background: white;
+    color: #4f46e5;
+    border-radius: 0.75rem;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    transition: transform .15s ease, box-shadow .2s ease;
+}
+.btn-gradient-outline::before {
+    content: '';
+    position: absolute; inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed, #06b6d4);
+    z-index: -1;
+}
+.btn-gradient-outline:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(79,70,229,.25); }
+
+/* Primary gradient button */
+.btn-gradient-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #06b6d4 100%);
+    color: #fff;
+    border-radius: 0.75rem;
+    padding: 0.75rem 2rem;
+    font-weight: 700;
+    transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn-gradient-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(79,70,229,.35); filter: saturate(1.05); }
+
+/* Card tilt effect */
+.card-tilt { perspective: 900px; }
+.card-tilt .lesson-card { transform: rotateX(0) rotateY(0); transform-style: preserve-3d; transition: transform .25s ease, box-shadow .25s ease; }
+.card-tilt .lesson-card:hover { transform: translateY(-4px) rotateX(2deg) rotateY(-2deg); box-shadow: 0 16px 36px rgba(0,0,0,.12); }
+
+/* Nav scrolled style */
+.nav-scrolled { box-shadow: 0 10px 30px rgba(17,24,39,.12) !important; backdrop-filter: blur(12px); border-bottom: 1px solid rgba(148,163,184,.15); }
+
+/* Section wave divider */
+.wave-divider { display:block; line-height:0; }

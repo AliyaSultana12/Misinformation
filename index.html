@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satyarathi - AI-Powered Misinformation Detection</title>
+    <!-- Primary SEO -->
+    <meta name="description" content="Satyarathi uses advanced AI to detect misinformation across text, images, and audio. Get instant fact-checks, learn media literacy, and share verified information.">
+    <meta name="keywords" content="misinformation, fact-checking, AI, media literacy, image forensics, deepfake, education">
+    <meta name="author" content="Satyarathi Team">
+    <link rel="canonical" href="https://satyarathi.ai/">
+
+    <!-- Theme & Mobile -->
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="color-scheme" content="light dark">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Satyarathi">
+    <meta property="og:title" content="Satyarathi - AI-Powered Misinformation Detection">
+    <meta property="og:description" content="Detect misinformation across text, images, and audio. Learn media literacy with interactive micro-lessons.">
+    <meta property="og:url" content="https://satyarathi.ai/">
+    <meta property="og:image" content="https://satyarathi.ai/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@satyarathi">
+    <meta name="twitter:creator" content="@satyarathi">
+    <meta name="twitter:title" content="Satyarathi - AI-Powered Misinformation Detection">
+    <meta name="twitter:description" content="Detect misinformation across text, images, and audio. Learn media literacy with interactive micro-lessons.">
+    <meta name="twitter:image" content="https://satyarathi.ai/og-image.jpg">
+
+    <!-- Favicon (SVG data URI to avoid extra files) -->
+    <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="%234f46e5"/><path fill="white" d="M48 22 28 42l-12-12 4-4 8 8 16-16z"/></svg>'>
+    <link rel="icon" sizes="any" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="%234f46e5"/><path fill="white" d="M48 22 28 42l-12-12 4-4 8 8 16-16z"/></svg>'>
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+
+    <!-- Privacy-friendly analytics (Plausible). Safe to keep in dev; it no-ops locally. -->
+    <script defer data-domain="satyarathi.ai" src="https://plausible.io/js/script.js"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-filter backdrop-blur supports-backdrop-blur:bg-white/60 shadow-lg sticky top-0 z-50" id="mainNav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-indigo-600">सत्यरथी</h1>
+                        <p class="text-xs text-gray-500">Satyarathi</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <select id="languageSelect" class="border border-gray-300 rounded-md px-3 py-1 text-sm tooltip" data-tooltip="Change language">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="bn">বাংলা</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="te">తెలుగు</option>
+                        <option value="mr">मराठी</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                        <option value="ml">മലയാളം</option>
+                    </select>
+                    <button id="darkToggle" class="border border-gray-300 px-3 py-1 rounded-md text-sm hover:bg-gray-100 tooltip" aria-label="Toggle dark mode" data-tooltip="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <a href="#extensions" id="navDownloadExtension" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm hover:bg-indigo-700">
+                        Download Extension
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-20 relative overflow-hidden hero-animated">
+        <div class="absolute inset-0 -z-10 opacity-30 bg-gradient-to-br from-fuchsia-200 via-indigo-200 to-cyan-200"></div>
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-full blur-3xl opacity-30 float-slow"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-gradient-to-br from-pink-400 to-yellow-400 rounded-full blur-3xl opacity-30 float-slow" style="animation-delay: -4s"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 id="t_hero_title" class="text-5xl font-extrabold gradient-text mb-6">
+                Stop Misinformation in Its Tracks
+            </h1>
+            <p id="t_hero_sub" class="text-xl text-gray-700 mb-8 max-w-3xl mx-auto">
+                Satyarathi uses advanced AI to detect misinformation across text, images, and audio. 
+                Get instant fact-checks, learn media literacy, and share verified information.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <button id="btnTryDemo" class="btn-gradient-primary">
+                    <span id="t_try_demo">Try Demo</span>
+                </button>
+                <button id="btnLearnMore" class="btn-gradient-outline">
+                    <span id="t_learn_more">Learn More</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="wave-divider" aria-hidden="true">
+        <svg width="100%" height="60" viewBox="0 0 1440 60" preserveAspectRatio="none">
+            <path d="M0,0 C240,60 480,60 720,30 C960,0 1200,0 1440,30 L1440,60 L0,60 Z" fill="#ffffff"></path>
+        </svg>
+    </div>
+
+    <!-- Multi-Modal Input Section -->
+    <section id="demo" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="t_demo_title" class="text-3xl font-bold text-center text-gray-900 mb-12">
+                Check Any Content for Misinformation
+            </h2>
+            
+            <!-- Input Tabs -->
+            <div class="flex justify-center mb-8">
+                <div class="flex bg-gray-100 rounded-lg p-1">
+                    <button id="textTab" class="tab-button active px-6 py-2 rounded-md font-medium tooltip" data-tooltip="Analyze text or a URL">
+                        <i class="fas fa-text mr-2"></i>Text
+                    </button>
+                    <button id="imageTab" class="tab-button px-6 py-2 rounded-md font-medium tooltip" data-tooltip="Upload or drop an image">
+                        <i class="fas fa-image mr-2"></i>Image
+                    </button>
+                    <button id="audioTab" class="tab-button px-6 py-2 rounded-md font-medium tooltip" data-tooltip="Upload or record audio">
+                        <i class="fas fa-microphone mr-2"></i>Audio
+                    </button>
+                    <button id="fileTab" class="tab-button px-6 py-2 rounded-md font-medium tooltip" data-tooltip="Upload any file to scan">
+                        <i class="fas fa-file mr-2"></i>File
+                    </button>
+                </div>
+            </div>
+
+            <!-- Text Input -->
+            <div id="textInput" class="input-panel">
+                <textarea id="textContent" class="w-full h-32 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" 
+                    placeholder="Paste text, URL, or social media post to analyze..."></textarea>
+            </div>
+
+            <!-- Image Input -->
+            <div id="imageInput" class="input-panel hidden">
+                <div id="imageDrop" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                    <p class="text-gray-600 mb-4">Drop an image here or click to upload</p>
+                    <input type="file" id="imageFile" accept="image/*" class="hidden">
+                    <button onclick="document.getElementById('imageFile').click()" 
+                        class="bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700">
+                        Choose Image
+                    </button>
+                </div>
+            </div>
+
+            <!-- File Input -->
+            <div id="fileInput" class="input-panel hidden">
+                <div id="fileDrop" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                    <i class="fas fa-file text-4xl text-gray-400 mb-4"></i>
+                    <p class="text-gray-600 mb-4">Upload any file type (PDF, DOCX, TXT, Image, Audio, Video)</p>
+                    <input type="file" id="anyFile" class="hidden">
+                    <button onclick="document.getElementById('anyFile').click()" 
+                        class="bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700">
+                        Choose File
+                    </button>
+                </div>
+            </div>
+
+            <!-- Audio Input -->
+            <div id="audioInput" class="input-panel hidden">
+                <div id="audioDrop" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                    <i class="fas fa-microphone text-4xl text-gray-400 mb-4"></i>
+                    <p class="text-gray-600 mb-4">Upload audio file or record</p>
+                    <div class="flex justify-center space-x-4">
+                        <input type="file" id="audioFile" accept="audio/*" class="hidden">
+                        <button onclick="document.getElementById('audioFile').click()" 
+                            class="bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700">
+                            Upload Audio
+                        </button>
+                        <button id="recordBtn" class="bg-red-600 text-white px-6 py-2 rounded-md hover:bg-red-700 tooltip" data-tooltip="Record audio from your mic">
+                            <i class="fas fa-record-vinyl mr-2"></i>Record
+                        </button>
+                    </div>
+                    <div id="audioViz" class="audio-visualizer mt-4">
+                        <div class="audio-bar"></div>
+                        <div class="audio-bar"></div>
+                        <div class="audio-bar"></div>
+                        <div class="audio-bar"></div>
+                        <div class="audio-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analyze Button -->
+            <div class="text-center mt-8">
+                <button id="analyzeBtn" class="bg-indigo-600 text-white px-12 py-3 rounded-lg text-lg font-semibold hover:bg-indigo-700 transition-colors tooltip" data-tooltip="Run analysis (Ctrl/⌘+Enter)">
+                    <i class="fas fa-search mr-2"></i><span id="t_analyze_btn">Analyze Content</span>
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="hidden mt-12 p-6 bg-gray-50 rounded-lg border glass-card">
+                <div id="loadingSpinner" class="text-center">
+                    <i class="fas fa-spinner fa-spin text-3xl text-indigo-600 mb-4"></i>
+                    <p id="t_analyzing" class="text-gray-600">Analyzing content...</p>
+                </div>
+                
+                <div id="analysisResults" class="hidden">
+                    <!-- Upload Progress -->
+                    <div id="uploadProgressWrap" class="hidden mb-4">
+                        <div class="flex items-center justify-between text-sm text-gray-600 mb-1">
+                            <span id="t_progress_upload">Uploading...</span>
+                            <span id="uploadPct">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                            <div id="uploadBar" class="h-2 rounded-full bg-indigo-600" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <!-- Risk Score -->
+                    <div class="mb-6">
+                        <h3 id="t_risk_title" class="text-xl font-semibold mb-3">Risk Assessment</h3>
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-1">
+                                <div class="bg-gray-200 rounded-full h-4">
+                                    <div id="riskBar" class="h-4 rounded-full transition-all duration-500"></div>
+                                </div>
+                            </div>
+                            <span id="riskLabel" class="font-semibold text-lg"></span>
+                        </div>
+                        <!-- Confidence Bands -->
+                        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div>
+                                <div class="flex justify-between text-xs text-gray-500 mb-1"><span>Evidence Confidence</span><span id="confEvidenceLabel"></span></div>
+                                <div class="bg-gray-200 rounded-full h-2">
+                                    <div id="confEvidenceBar" class="h-2 rounded-full progress-bar bg-indigo-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs text-gray-500 mb-1"><span>Retrieval Confidence</span><span id="confRetrievalLabel"></span></div>
+                                <div class="bg-gray-200 rounded-full h-2">
+                                    <div id="confRetrievalBar" class="h-2 rounded-full progress-bar bg-purple-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs text-gray-500 mb-1"><span>Model Confidence</span><span id="confModelLabel"></span></div>
+                                <div class="bg-gray-200 rounded-full h-2">
+                                    <div id="confModelBar" class="h-2 rounded-full progress-bar bg-pink-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Evidence -->
+                    <div class="mb-6">
+                        <h3 id="t_evidence_title" class="text-xl font-semibold mb-3">Evidence</h3>
+                        <div id="evidenceList" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Social Engineering Detector -->
+                    <div class="mb-6">
+                        <h3 id="t_se_title" class="text-xl font-semibold mb-3">Social Engineering Cues</h3>
+                        <div id="seBadges" class="flex flex-wrap gap-2"></div>
+                        <p id="seTip" class="text-sm text-gray-600 mt-2"></p>
+                    </div>
+
+                    <!-- Explanation -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 id="t_why_title" class="text-xl font-semibold">Why This Is Suspicious</h3>
+                            <div class="flex items-center space-x-2 text-sm">
+                                <span class="text-gray-500">ELI5</span>
+                                <label class="inline-flex relative items-center cursor-pointer">
+                                  <input type="checkbox" id="viewToggle" class="sr-only peer">
+                                  <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                                </label>
+                                <span class="text-gray-500">Advanced</span>
+                            </div>
+                        </div>
+                        <p id="explanation" class="text-gray-700 leading-relaxed"></p>
+                        <p id="explanationAdvanced" class="text-gray-600 leading-relaxed hidden"></p>
+                    </div>
+
+                    <!-- Counter Message -->
+                    <div class="mb-6">
+                        <h3 id="t_counter_title" class="text-xl font-semibold mb-3">Suggested Counter-Message</h3>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="toneSelect" id="t_tone_label" class="text-sm text-gray-600">Tone</label>
+                            <select id="toneSelect" class="border border-gray-300 rounded-md px-3 py-1 text-sm tooltip" data-tooltip="Change tone of suggested response">
+                                <option value="neutral">Neutral</option>
+                                <option value="empathic">Empathic</option>
+                                <option value="authoritative">Authoritative</option>
+                            </select>
+                        </div>
+                        <div class="relative">
+                            <textarea id="counterMessage" class="w-full p-3 border rounded-lg pr-40" rows="3"></textarea>
+                            <div class="absolute top-2 right-2 flex items-center gap-2">
+                                <span id="counterChars" class="text-xs text-gray-500">0</span>
+                                <button id="resetCounterBtn" class="px-3 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 text-sm">Reset</button>
+                                <button id="copyCounterBtn" class="px-3 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 text-sm">
+                                <i class="fas fa-copy mr-1"></i>Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Challenge the Model -->
+                    <div class="mb-6">
+                        <button id="toggleChallenge" class="text-indigo-600 font-medium hover:underline">
+                            <span id="t_challenge_toggle">Challenge the model: see why</span>
+                        </button>
+                        <div id="challengePanel" class="hidden mt-3 p-4 border rounded-lg bg-white">
+                            <h4 id="t_sources_title" class="font-semibold mb-2">Top sources</h4>
+                            <ul id="retrievalList" class="list-disc list-inside space-y-1"></ul>
+                            <h4 id="t_reasoning_title" class="font-semibold mt-4 mb-2">Reasoning trace (abridged)</h4>
+                            <ul id="reasoningList" class="list-disc list-inside space-y-1"></ul>
+                            <div class="mt-4">
+                                <label for="disagreeNote" id="t_disagree_label" class="text-sm text-gray-600">Disagree? Tell us why</label>
+                                <textarea id="disagreeNote" class="w-full p-2 border rounded mt-1" rows="2" placeholder=""></textarea>
+                                <button id="disagreeBtn" class="mt-2 px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-900 text-sm">Submit Feedback</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Learn Section -->
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-2 text-blue-800">
+                            <i class="fas fa-graduation-cap mr-2"></i><span id="t_learn_title">Learn How to Spot This</span>
+                        </h3>
+                        <p id="learningTip" class="text-blue-700 mb-3"></p>
+                        <button id="startLessonBtn" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                            <span id="t_start_lesson">Start Micro-Lesson</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">
+                How Satyarathi Works
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 card-tilt">
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4">
+                        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                                    <stop offset="0%" stop-color="#4f46e5"/>
+                                    <stop offset="100%" stop-color="#06b6d4"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="60" cy="60" r="56" fill="#eef2ff"/>
+                            <path d="M30 70 L60 30 L90 70" fill="none" stroke="url(#g1)" stroke-width="10" stroke-linecap="round"/>
+                            <circle cx="60" cy="80" r="8" fill="#4f46e5"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Fast Check (≤2s)</h3>
+                    <p class="text-gray-600">Instant analysis using our claims database and heuristic checks</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4">
+                        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
+                                    <stop offset="0%" stop-color="#10b981"/>
+                                    <stop offset="100%" stop-color="#22d3ee"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="12" y="20" width="96" height="68" rx="10" fill="#ecfeff"/>
+                            <circle cx="44" cy="54" r="16" fill="url(#g2)"/>
+                            <path d="M64 74 h28" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Deep Analysis</h3>
+                    <p class="text-gray-600">Comprehensive fact-checking with source verification and image forensics</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto mb-4">
+                        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="g3" x1="0" x2="1" y1="0" y2="1">
+                                    <stop offset="0%" stop-color="#a78bfa"/>
+                                    <stop offset="100%" stop-color="#f472b6"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="20" y="26" width="80" height="68" rx="8" fill="#faf5ff"/>
+                            <path d="M36 78 L60 46 L84 78 Z" fill="url(#g3)"/>
+                            <circle cx="60" cy="42" r="6" fill="#a78bfa"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Learn & Educate</h3>
+                    <p class="text-gray-600">Interactive micro-lessons to improve media literacy skills</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Micro-Lessons Section -->
+    <section id="lessons" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">
+                Media Literacy Micro-Lessons
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="lesson-card bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border hover:shadow-lg transition-shadow cursor-pointer">
+                    <i class="fas fa-search text-3xl text-blue-600 mb-4"></i>
+                    <h3 class="text-lg font-semibold mb-2">Reverse Image Search</h3>
+                    <p class="text-gray-600 text-sm mb-4">Learn to find the original source of images</p>
+                    <span class="text-blue-600 text-sm font-medium">30 seconds • Beginner</span>
+                </div>
+                <div class="lesson-card bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg border hover:shadow-lg transition-shadow cursor-pointer">
+                    <i class="fas fa-quote-left text-3xl text-green-600 mb-4"></i>
+                    <h3 class="text-lg font-semibold mb-2">Spotting Misquoted Studies</h3>
+                    <p class="text-gray-600 text-sm mb-4">Identify when research is taken out of context</p>
+                    <span class="text-green-600 text-sm font-medium">45 seconds • Intermediate</span>
+                </div>
+                <div class="lesson-card bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg border hover:shadow-lg transition-shadow cursor-pointer">
+                    <i class="fas fa-heart text-3xl text-purple-600 mb-4"></i>
+                    <h3 class="text-lg font-semibold mb-2">Emotional Manipulation</h3>
+                    <p class="text-gray-600 text-sm mb-4">Recognize emotional appeals and clickbait</p>
+                    <span class="text-purple-600 text-sm font-medium">60 seconds • Beginner</span>
+                </div>
+                <div class="lesson-card bg-gradient-to-br from-yellow-50 to-amber-100 p-6 rounded-lg border hover:shadow-lg transition-shadow cursor-pointer">
+                    <i class="fas fa-link text-3xl text-amber-600 mb-4"></i>
+                    <h3 class="text-lg font-semibold mb-2">Check Link Reliability</h3>
+                    <p class="text-gray-600 text-sm mb-4">Spot suspicious domains and short links</p>
+                    <span class="text-amber-600 text-sm font-medium">45 seconds • Beginner</span>
+                </div>
+                <div class="lesson-card bg-gradient-to-br from-rose-50 to-pink-100 p-6 rounded-lg border hover:shadow-lg transition-shadow cursor-pointer">
+                    <i class="fas fa-shield-alt text-3xl text-rose-600 mb-4"></i>
+                    <h3 class="text-lg font-semibold mb-2">Deepfake Red Flags</h3>
+                    <p class="text-gray-600 text-sm mb-4">Learn quick ways to spot synthetic media</p>
+                    <span class="text-rose-600 text-sm font-medium">60 seconds • Intermediate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Browser Extension Section -->
+    <section id="extensions" class="py-16 bg-indigo-600 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-6">Get Real-Time Protection</h2>
+            <p class="text-xl mb-8 opacity-90">
+                Install our browser extension for instant fact-checking while browsing social media
+            </p>
+            <div class="flex justify-center space-x-4">
+                <button id="btnChromeExt" class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors pressable">
+                    <i class="fab fa-chrome mr-2"></i>Chrome Extension
+                </button>
+                <button id="btnFirefoxExt" class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors pressable">
+                    <i class="fab fa-firefox mr-2"></i>Firefox Add-on
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Satyarathi</h3>
+                    <p class="text-gray-400">AI-powered misinformation detection for a more informed world.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Browser Extension</a></li>
+                        <li><a href="#" class="hover:text-white">Mobile App</a></li>
+                        <li><a href="#" class="hover:text-white">WhatsApp Bot</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Media Literacy</a></li>
+                        <li><a href="#" class="hover:text-white">Fact-Check Database</a></li>
+                        <li><a href="#" class="hover:text-white">Research Papers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Connect</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white">Twitter</a></li>
+                        <li><a href="#" class="hover:text-white">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Satyarathi. Built with AI for truth and transparency.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lesson Modal -->
+    <div id="lessonModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-2xl w-full p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="lessonTitle" class="text-xl font-semibold"></h3>
+                    <button id="closeLessonModal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="lessonContent" class="mb-6"></div>
+                <div id="lessonQuiz" class="hidden">
+                    <h4 class="font-semibold mb-3">Quick Quiz:</h4>
+                    <div id="quizQuestion" class="mb-4"></div>
+                    <div id="quizOptions" class="space-y-2 mb-4"></div>
+                    <button id="submitQuiz" class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700">
+                        Submit Answer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="confettiCanvas" class="confetti"></canvas>
+    <!-- Optional demo config (provides extension store URLs, etc.) -->
+    <script src="demo-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
